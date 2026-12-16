@@ -1,0 +1,37 @@
+Wed Dec 16 00:25:33 UTC 2026
+Two evidence archive byte streams and original freeze
+42e802ec0dde4aaec5b1c22f33949de87857f1dda0307ed9dbdbb6c29a4edeea  original/Heavy-Downsets-Private-Evidence(1).zip
+42e802ec0dde4aaec5b1c22f33949de87857f1dda0307ed9dbdbb6c29a4edeea  original/Heavy-Downsets-Private-Evidence.zip
+032257b24a5a8333c4bb858da087f9741224d9e42dc018268b0bf4049c9b94ce  freeze/originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip
+Outer archives are byte-for-byte identical.
+Archive:  original/Heavy-Downsets-Private-Evidence(1).zip
+    testing: ORIGINAL-SHA256SUMS.txt   OK
+    testing: SHA256SUMS.txt           OK
+    testing: evidence-index.json      OK
+    testing: initial/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip.ots   OK
+    testing: kit/refresh.sh           OK
+    testing: kit/verify_ots.py        OK
+    testing: logs/01-stamp.log        OK
+    testing: logs/02-local-binding.json   OK
+    testing: originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip   OK
+    testing: originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip.ots   OK
+No errors detected in compressed data of original/Heavy-Downsets-Private-Evidence(1).zip.
+initial/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip.ots: OK
+kit/refresh.sh: OK
+kit/verify_ots.py: OK
+logs/01-stamp.log: OK
+logs/02-local-binding.json: OK
+originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip: OK
+originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip.ots: OK
+originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip: OK
+Archive:  originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip
+    testing: Hall-Transfer.md         OK
+    testing: ACCEPTANCE.md            OK
+    testing: SHA256SUMS.txt           OK
+No errors detected in compressed data of originals/Frankl-U265-Private-Research-Freeze-20261215T175009Z.zip.
+e5ad40506cbc28fb7ed9dc993915826702c82bd49dd2d277cf3021107d6efd68  ACCEPTANCE.md
+6d4a7729058112e4ebacfd3f20f36d6be03590a3600ef4bf729b043883d818ff  Hall-Transfer.md
+c65f76525f296a74495374b4f3c5eba0d57e661fe179d34a7b937a1c689b78ef  SHA256SUMS.txt
+Hall-Transfer.md: OK
+ACCEPTANCE.md: OK
+PASS  all input checksums match. No timestamp refresh or network attestation check.

@@ -1,0 +1,7 @@
+'U265StatementAudit.journalProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U265StatementAudit.generalProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U265StatementAudit.antichainProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U265StatementAudit.sharpProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U265StatementAudit.transferProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U265StatementAudit.emptyProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U265StatementAudit.oneRankProbe' depends on axioms: [propext, Classical.choice, Quot.sound]

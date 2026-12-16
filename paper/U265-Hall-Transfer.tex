@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=26pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,tikz}
+\linespread{1.075}
+\usepackage[pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{182F49}
+\definecolor{accent}{HTML}{096C68}
+\definecolor{muted}{HTML}{475C70}
+\hypersetup{pdfauthor={U265 research project},pdftitle={A local Hall transfer and the sharp size of top-heavy downsets},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\textbf{U265}\quad\color{muted} EXTREMAL SET THEORY}
+\fancyhead[R]{\sffamily\small\color{muted}Private research manuscript}
+\fancyfoot[L]{\sffamily\small\color{muted}A local Hall transfer for downsets}
+\fancyfoot[R]{\sffamily\small\color{accent}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\topic}[2]{\par\addvspace{8pt}\noindent{\sffamily\bfseries\large\color{accent}#1\quad\color{ink}#2}\par\nobreak}
+\newcommand{\lead}[1]{{\color{ink}\bfseries #1.}\enspace}
+\newcommand{\notehead}[1]{{\sffamily\bfseries\small\color{accent} #1}\enspace}
+\newcommand{\lean}[1]{\textsf{\small #1}}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}
+A local Hall transfer and the sharp\\[2pt]size of top-heavy downsets\par}
+\vspace{3pt}
+{\sffamily\color{muted}\small Project initiation and coordination by Yang Chen\hfill 16 December 2026 UTC\par}
+\vspace{7pt}
+\begingroup\small
+\notehead{Abstract}
+A finite family of $r$-sets is heavy if its generated downset has no larger antichain.
+We prove Conjecture~12 of Duffus, Howard and Leader by showing that every subfamily
+on every lower level has an expansion ratio at least as large as the ratio between consecutive layers of the Boolean
+lattice on $2r-1$ points. The key step transfers a Hall inequality through
+three consecutive levels. Two injections and an exact square remainder control the
+irregular degrees. Complete levels on disjoint supports attain the size bound.
+\par\endgroup
+\topic{1}{The result}
+For a finite family $\T$ of $t$ distinct $r$-element sets with $r\ge1$, write
+\[
+ K=\downarrow\T=\{X:X\subseteq Y\text{ for some }Y\in\T\},
+ \qquad K_i=\{X\in K:\abs X=i\}.
+\]
+An antichain consists of pairwise incomparable sets under inclusion. Following
+Duffus, Howard and Leader~\hyperlink{refDHL}{[1]}, call $\T$ \emph{heavy} if every antichain
+in $K$ has size at most $t$. For $S\subseteq K_i$ put
+\[
+ N_i(S)=\{Y\in K_{i+1}: X\subseteq Y\text{ for some }X\in S\}.
+\]
+\lead{Theorem 1}If $\T$ is heavy, then for every $0\le i<r$ and every $S\subseteq K_i$,
+\begin{equation}\label{eq:exp}
+ \abs{N_i(S)}\ \ge\ \frac{2r-1-i}{i+1}\,\abs S .
+\end{equation}
+Consequently, writing $C_r=\binom{2r-1}{r}$,
+\begin{equation}\label{eq:size}
+ \abs K\ \le\ \left(1+\frac{2^{2r-2}-1}{C_r}\right)t+1 .
+\end{equation}
+Both estimates have sharp coefficients. Equality in \eqref{eq:size} holds for a heavy
+family of size $bC_r$ for every integer $b\ge1$.
+
+\lead{The initial Hall inequality}The top level $K_r$ equals $\T$. If
+$S\subseteq K_{r-1}$, then $S\cup(K_r\setminus N_{r-1}(S))$ is an antichain.
+Indeed, the only possible cross-level comparison would put a retained top set
+in the deleted neighborhood. Heaviness gives
+$\abs S+t-\abs{N_{r-1}(S)}\le t$. This proves \eqref{eq:exp} at the top step.
+Every lower face can be enlarged by one element within a generator.
+The following argument explains how these two facts control \emph{all} lower levels.
+
+\lead{Why all subfamilies matter}
+On seven points take all $35$ triples. Add seven more triples on fresh,
+pairwise disjoint supports. The positive levels have sizes $28,42,42$.
+Each size is at most $t=42$, yet the $21$ pairs on the fresh supports have
+only seven upper neighbors. Together with the original $35$ triples they
+give an antichain of size $56$. Here $\abs K=113$ exceeds the proposed
+bound of $106$, illustrating the role of the full antichain hypothesis.
+
+\newpage
+\topic{2}{Weighted neighborhoods}
+\lead{Lemma 2}Consider a finite bipartite graph with parts $Q,B$ and neighborhood
+map $N$ from $Q$ to $B$. Suppose $\abs{N(S)}\ge a\abs S$ for all $S\subseteq Q$,
+where $a>0$. Let $H\colon Q\to\mathbb R$ and $L\colon B\to[0,\infty)$ satisfy
+$H(q)\le L(R)$ on every edge $q\sim R$. Then
+\begin{equation}\label{eq:weight}
+ a\sum_{q\in Q}H(q)\ \le\ \sum_{R\in B}L(R).
+\end{equation}
+\emph{Proof.}
+Induct on $\abs Q$. For $Q=\varnothing$ use $L\ge0$. Otherwise choose $q_0$
+minimizing $H$ and set $u=\max\{0,H(q_0)\}$. Subtract $u$ from all left weights
+and from the right weights on $N(Q)$ only. Every such right weight was at least
+$u$, and every edge still satisfies the comparison. The new weight at $q_0$
+is nonpositive, so deleting $q_0$ can only increase the residual left sum.
+The induced graph on $Q\setminus\{q_0\}$ and $B$ inherits the expansion.
+Apply induction and add $au\abs Q\le u\abs{N(Q)}$ to recover \eqref{eq:weight}.
+\hfill$\square$
+
+Taking $L$ to be the maximum of zero and the neighboring values recovers the
+usual weighted neighborhood estimate. The signed version above will let us use
+the local expression directly.
+
+\topic{3}{Transferring expansion down one level}
+\lead{Lemma 3}Let $K$ be any finite downset, $k\ge0$ and $a>0$. Assume
+$\abs{N_{k+1}(S)}\ge a\abs S$ for every $S\subseteq K_{k+1}$.
+Let $E\subseteq K_k$ consist of faces that each have an upper neighbor.
+With $\ell=k+1$ and $D=1+(k+2)a$, we have
+\begin{equation}\label{eq:transfer}
+ D\abs E\ \le\ \ell\,\abs{N_k(E)}.
+\end{equation}
+\emph{Proof.}
+The assertion is immediate for empty $E$. Put $Q=N_k(E)$ and $B=K_{k+2}$.
+Use the inclusion graph from $Q$ to the whole of $B$. Its left subfamilies
+therefore have their original upper neighborhoods. For $X\in E$ and $q\in Q$ set
+\[
+ \begin{aligned}
+ d_X&=\abs{N_k(\{X\})}, & E(q)&=\{X\in E:X\subset q\},\\
+ s_q&=\abs{N_{k+1}(\{q\})}, & m_q&=\min_{X\in E(q)}d_X.
+ \end{aligned}
+\]
+Every $d_X$ is positive and every $E(q)$ is nonempty. For a flag
+$X\subset q\subset R$ with $X\in E$ and $R\in B$, form the sibling
+\[
+ z=X\cup(R\setminus q),\qquad z\cap q=X,\qquad z\cup q=R.
+\]
+The extra point lies outside $q$, so $z\ne q$. Downward closure gives $z\in K_{k+1}$,
+and $X\subset z$ gives $z\in Q$. Fixing $X,q$, the union identity recovers $R$.
+This injects the $s_q$ upper neighbors into the $d_X-1$ alternatives to $q$.
+Minimizing over $X\in E(q)$ yields
+\begin{equation}\label{eq:degree}
+ s_q\le m_q-1 .
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=2pt}]
+\coordinate (N) at (0,1.06);
+\coordinate (S) at (0,-1.06);
+\coordinate (W) at (-1.54,0);
+\coordinate (E) at (1.54,0);
+\draw[color=ink,line width=.9pt] (S)--(W)--(N);
+\draw[color=accent,line width=1.2pt] (S)--(E)--(N);
+\foreach \v in {N,S,W} {\fill[ink] (\v) circle (1.9pt);}
+\fill[accent] (E) circle (2.2pt);
+\node[above] at (N) {$R$};
+\node[below] at (S) {$X$};
+\node[left] at (W) {$q$};
+\node[right,text=accent] at (E) {$z$};
+\node[anchor=west,text width=7.8cm,align=left,font=\small,text=muted] at (2.75,0)
+{The sibling $z$ encodes both ends of the flag once $q$ is fixed. Union with $q$ recovers $R$, while intersection with $q$ recovers $X$. These two operations yield the two injections used in the proof.};
+\end{tikzpicture}
+\end{center}
+\newpage
+\topic{3.1}{The edge estimate}
+Set $c=(1+a)/D$, which lies strictly between zero and one since
+$D=1+a+a\ell$. Define the excess, the nonnegative weight and its sum inside $R$ by
+\[
+ g(q)=\sum_{X\in E(q)}\frac D{d_X}-\ell,\qquad
+ W(q)=\max\left\{0,\frac D{m_q}-c\right\},\qquad
+ T_R=\sum_{\substack{z\in Q\\z\subset R}}W(z).
+\]
+We claim that for every edge $q\subset R$,
+\begin{equation}\label{eq:edge}
+ a g(q)+s_qW(q)\ \le\ aT_R .
+\end{equation}
+Now fix $q,R$ and vary $X\in E(q)$. The intersection identity recovers each
+$X$ from its sibling $z_X$. These siblings are distinct, lie below $R$ and exclude
+$q$. Since $m_{z_X}\le d_X$, the corresponding weight is at least $D/d_X-c$.
+All other weights are nonnegative. As $q$ has only $\ell$ subsets of size $k$,
+\begin{equation}\label{eq:sib}
+ T_R-W(q)\ \ge\ \sum_{X\in E(q)}(D/d_X-c)
+ \ \ge\ g(q)+\ell(1-c).
+\end{equation}
+The contribution of $q$ itself satisfies a complementary estimate,
+\begin{equation}\label{eq:sq}
+ (s_q-a)W(q)\ \le\ a\ell(1-c).
+\end{equation}
+If $W(q)=0$, the right side is positive. Otherwise let $m=m_q$ and apply
+\eqref{eq:degree} to the positive weight. The remaining difference has the exact form
+\[
+ \begin{aligned}
+ &(m-1-a)(D/m-c)-a\ell(1-c)\\
+ &\hspace{13mm}=(1+a)\left(2-\frac mD-\frac Dm\right)
+ =-\frac{(1+a)(m-D)^2}{mD}\ \le\ 0 .
+ \end{aligned}
+\]
+Here $a\ell=D-1-a$ and $c=(1+a)/D$. Combining \eqref{eq:sib} multiplied by $a$
+with \eqref{eq:sq} proves \eqref{eq:edge}.
+
+\topic{3.2}{Cancellation and the full degrees}
+Apply Lemma~2 with $H(q)=a g(q)+s_qW(q)$ and $L(R)=aT_R$. Each $q$ occurs
+in exactly $s_q$ inner sums, even if some $R$ have no neighbors in $Q$. Thus
+\[
+ a\sum_{q\in Q}\bigl(a g(q)+s_qW(q)\bigr)
+ \le a\sum_{R\in B}T_R
+ =a\sum_{q\in Q}s_qW(q).
+\]
+Canceling the common term gives $a^2\sum_q g(q)\le0$. Every one of the $d_X$
+neighbors of $X\in E$ belongs to $Q$, so
+\[
+ 0\ \ge\ \sum_{q\in Q}g(q)
+ =\sum_{X\in E} d_X\,\frac D{d_X}-\ell\abs Q
+ = D\abs E-\ell\abs Q .
+\]
+This is \eqref{eq:transfer}, including the case $k=0$.\hfill$\square$
+
+\medskip
+\lead{The choice of the weight}
+The charge $D/d_X$ splits $D$ evenly over the neighbors of $X$. Subtracting
+a constant $c$ creates the allowance $\ell(1-c)$ in \eqref{eq:sib}. In the positive
+branch of \eqref{eq:sq}, the scalar comparison is tight at $m=D$ and $s_q=D-1$.
+Choosing $c=(1+a)/D$ also makes the derivative of
+$(m-1-a)(D/m-c)$ vanish at $m=D$, which accounts for the square remainder.
+
+\newpage
+\topic{4}{Descent and summation}
+\emph{Proof of Theorem 1.}
+Start with the Hall inequality in Section~1. For $0\le k\le r-2$, assume
+\eqref{eq:exp} at level $k+1$. Apply Lemma~3 with
+\[
+ a=\frac{2r-2-k}{k+2}>0,\qquad D=1+(k+2)a=2r-1-k .
+\]
+The conclusion is \eqref{eq:exp} at level $k$. This proves the subfamily estimate
+by downward induction. When $r=1$ the Hall step alone suffices.
+
+Write $n=2r-1$ and $C_i=\binom ni$. Taking $S=K_i$ and using
+$(n-i)C_i=(i+1)C_{i+1}$ yields
+\[
+ \frac{\abs{K_i}}{C_i}\ \le\ \frac{\abs{K_{i+1}}}{C_{i+1}}
+ \ \le\ \cdots\ \le\ \frac{t}{C_r}\qquad(0\le i<r).
+\]
+The odd row $n$ splits into two halves of equal sum by complementation.
+Hence $\sum_{i=0}^{r-1}C_i=2^{2r-2}$. Counting the zero level separately,
+\[
+ \abs K\le 1+\frac{t}{C_r}\sum_{i=1}^r C_i
+ =1+\frac{t}{C_r}\left(2^{2r-2}-1+C_r\right).
+\]
+For $t=0$ the generated ideal is empty, so this also gives the stated bound.
+
+\topic{5}{Attainment}
+Use the construction in \hyperlink{refDHL}{[1, Section~6]}. Take $b\ge1$ disjoint $n$-element
+supports and let $\T$ consist of all $r$-sets on each support. The generated ideal
+contains exactly the subsets of size at most $r$ within individual supports.
+Sperner's theorem bounds the restriction of any antichain to one support by
+$\binom n{\lfloor n/2\rfloor}=C_r$. These restrictions cover the antichain, so its
+size is at most $bC_r=t$. Thus $\T$ is heavy.
+Each nonempty face belongs to a unique support, and the empty face is shared.
+It follows that $\abs K=1+b\sum_{i=1}^r C_i$, giving equality in \eqref{eq:size}.
+As $t>0$, any smaller coefficient with additive constant one fails. On just one
+support, $S=K_i$ attains \eqref{eq:exp} simultaneously at every $i<r$.\hfill$\square$
+
+\medskip
+\hrule height .35pt
+\smallskip
+\begingroup\small\raggedright
+\notehead{Formal verification}
+The Lean 4.24.0 project proves \eqref{eq:transfer} as \lean{U265.hall\_transfer\_local},
+\eqref{eq:exp} as \lean{U265.neighborhood\_bound}, and \eqref{eq:size} as
+\lean{U265.dhl\_conjecture12}. Theorems \lean{U265.sharp\_real}, \lean{U265.optimal}
+and \lean{U265.neighborhood\_sharp} establish attainment and sharpness.
+
+\notehead{Contributions}
+Yang Chen initiated and coordinated the project. AI systems produced the
+mathematical derivation, formalization, manuscript and internal checks. This
+private version makes no claim of human peer review or publication priority.
+
+\noindent\hypertarget{refDHL}{}
+\noindent\textcolor{accent}{\textbf{[1]}} D. Duffus, D. Howard and I. Leader,
+\emph{The width of downsets}, European Journal of Combinatorics \textbf{79}
+(2019), 46--59. Conjecture 12, p.~56.
+\href{https://doi.org/10.1016/j.ejc.2018.11.005}{doi:10.1016/j.ejc.2018.11.005}.
+\href{https://arxiv.org/abs/1710.05714v2}{arXiv:1710.05714v2}.
+\par\endgroup
+\end{document}

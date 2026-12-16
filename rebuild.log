@@ -1,0 +1,124 @@
+Audit-Math.md: OK
+Audit-Statement.md: OK
+README.md: OK
+U265/Basic.lean: OK
+U265/Conclusion.lean: OK
+U265/Expansion.lean: OK
+U265/Hall.lean: OK
+U265/Incidence.lean: OK
+U265/LocalSharp.lean: OK
+U265/Scalar.lean: OK
+U265/Sharp.lean: OK
+U265/Sibling.lean: OK
+U265/Sum.lean: OK
+U265/Transfer.lean: OK
+U265/Weighted.lean: OK
+U265.lean: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+logs/comparison.log: OK
+logs/fresh-cache/audit.log: OK
+logs/fresh-cache/axioms.log: OK
+logs/fresh-cache/clean-build.log: OK
+logs/fresh-cache/kernel-replay.log: OK
+logs/fresh-cache/statement-probes.log: OK
+logs/fresh-cache/statements.log: OK
+logs/offline/audit.log: OK
+logs/offline/axioms.log: OK
+logs/offline/clean-build.log: OK
+logs/offline/kernel-replay.log: OK
+logs/offline/statement-probes.log: OK
+logs/offline/statements.log: OK
+logs/original-checks.log: OK
+logs/source-build/audit.log: OK
+logs/source-build/axioms.log: OK
+logs/source-build/clean-build.log: OK
+logs/source-build/kernel-replay.log: OK
+logs/source-build/statement-probes.log: OK
+logs/source-build/statements.log: OK
+paper/U265-Hall-Transfer.pdf: OK
+paper/U265-Hall-Transfer.tex: OK
+provenance/evidence-members.sha256: OK
+provenance/frozen-texts.sha256: OK
+provenance/frozen-zip.sha256: OK
+provenance/lean-sources.sha256: OK
+qa/check_residuals.py: OK
+qa/residuals.log: OK
+rebuild.sh: OK
+report/U265-Acceptance.html: OK
+report/U265-Acceptance.pdf: OK
+verify/Axioms.lean: OK
+verify/Replay.lean: OK
+verify/Statement.lean: OK
+verify/Statements.lean: OK
+verify/audit.py: OK
+verify/check.sh: OK
+verify/mathlib-cache.lock.tsv: OK
+verify/prepare.py: OK
+verify/sources.lock.json: OK
+Fresh work directory: /home/hatch/workspace/verification/u265/tmp/U265-rebuild.oKKdIh16
+Wed Dec 16 07:46:32 UTC 2026
+Mode: fresh public downloads
+Download attempt 1, 12 objects
+SHA-256 verified for 12 immutable inputs
+OK mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7 d8e03495284658eae5e112396e5a9c449f6a06d980e9da3ebaae092837d91690
+OK plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805 54ab9e6fe721d4141ed46a903df14145bb7533f44483426fb9de4adc5d789e68
+OK LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98 5b97f91773b2945fd4c43f8ca0c6b32754c5816667f8ec178c71147db020d301
+OK importGraph d768126816be17600904726ca7976b185786e6b9 b216ff5172958eb6497b28c441669828defa3c79dec9cd09b7768773dfc97e3c
+OK proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2 6fd87d355d3cfb0d0987e81fe3204d46e9be0447c29a9aa81205230116de4189
+OK aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50 97bebc7ed44a940534247ff10aac5dfb18cd90c7ef56bf9c7a4568e6958e51eb
+OK Qq dea6a3361fa36d5a13f87333dc506ada582e025c a089b7f4ec6faed6015fabdb3531b4a321d3b67c6b3535ed7144366109d52cae
+OK batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee 6ac1b77ec2ad35e5f3f28486082ca3406a4048cd42c18a1ea5508ce102e09b4e
+OK Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da 465f91b6825022c9242fb3bf0b8f80394e6396109e442423534027610a6aaedd
+OK Lean 797c613eb9b6d4ec95db23e3e00af9ac6657f24b b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec
+OK ProofWidgetsJS  c55e692bcf8de76c5be780666e07d0c0cd523100c86fc6eb7197c65808edff74
+OK leantar  87ea796fb4a6cc9a7b7548b392ba19e7da509324ecced9579692fe299d1516df
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+leantar 0.1.15
+Download attempt 1, 997 objects
+SHA-256 verified for 997 immutable inputs
+Verified external dependencies unpacked. No project build products present.
+Wed Dec 16 07:50:59 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+✔ [1013/1026] Built U265.Basic (50s)
+✔ [1014/1026] Built U265.Incidence (8.8s)
+✔ [1015/1026] Built U265.Weighted (9.3s)
+✔ [1016/1026] Built U265.Sibling (9.7s)
+✔ [1017/1026] Built U265.Sum (9.9s)
+✔ [1018/1026] Built U265.Hall (4.5s)
+✔ [1019/1026] Built U265.Scalar (5.2s)
+✔ [1020/1026] Built U265.Sharp (6.0s)
+✔ [1021/1026] Built U265.Transfer (3.5s)
+✔ [1022/1026] Built U265.Expansion (2.6s)
+✔ [1023/1026] Built U265.Conclusion (2.6s)
+✔ [1024/1026] Built U265.LocalSharp (2.1s)
+✔ [1025/1026] Built U265 (1.9s)
+Build completed successfully (1026 jobs).
+Wed Dec 16 07:52:43 UTC 2026
+Wed Dec 16 07:52:43 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Checking every public definition and theorem, plus the independent reformulations.
+3a278b08eb5efe4125727eb228266aa4419ce13d9bc0d4dd5b6fec547ba8d7d0 U265.lean
+3bad4f55b161962284a30ff93e1dfa630d9ad4680cffa3b9d688d2aa8756b64a U265/Basic.lean
+efe663a76bcf89d27160e3666c28ff68127ad2cdcc8226d97d4aa9001c15400d U265/Conclusion.lean
+c74a57f42b3f455f30a62459fee3081c2560f0671256a3893a1ba9fb01b3536c U265/Expansion.lean
+e3d6bb39df1748b29b20c470b6a2ac7dbd7f9da7eac3462de29494d5ace18ea1 U265/Hall.lean
+7258a253fce633c49fa102829f62494a3bf5610b5291bfd439c935f88d9bbb96 U265/Incidence.lean
+7885c40c5abd22b7604013ef4c585f32ada341e39c2151f43733ca184b60896c U265/LocalSharp.lean
+59fc31b78d3795b47b9d653ed3bacc23e60f908c5f8afd70ef163ee8a7190c3b U265/Scalar.lean
+699e4bd999c8c9222680ac1d62f5d68a3634c94f63b7adb69a388f51b60b8545 U265/Sharp.lean
+a0b5da61dbcead93dd427f81409fca38edb826fef1a44905f032eadbf8ff2f4e U265/Sibling.lean
+47e019a5b3768deac76bc70d30b8e86f58b2b9f6be4c52a1b3fa9fa4f91caef0 U265/Sum.lean
+5984d8c015ed18b075166a179715ab17c819537a568f9c448de09c5996577e7d U265/Transfer.lean
+a7f04989a0e729e63ac662cf8029e06a41c7b47e131620cfee30b3f50e547858 U265/Weighted.lean
+33959798e0f9334f6ddd1b8f337512ffa45ce15face2852c8de667de99a1ec88 verify/Statement.lean
+Public source declarations: {'def': 10, 'theorem': 53}
+axioms.log  63/63 entries checked
+statement-probes.log  7/7 entries checked
+PASS  modules=13  declarations=113  theorem entries=102
+PASS  all reported dependencies are within propext, Classical.choice, Quot.sound
+Wed Dec 16 07:53:36 UTC 2026
+Logs saved in /home/hatch/workspace/verification/u265/tmp/U265-rebuild.oKKdIh16/replay-logs

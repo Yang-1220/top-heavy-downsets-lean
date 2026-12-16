@@ -1,0 +1,24 @@
+Wed Dec 16 00:25:35 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Checking every public definition and theorem, plus the independent reformulations.
+3a278b08eb5efe4125727eb228266aa4419ce13d9bc0d4dd5b6fec547ba8d7d0 U265.lean
+3bad4f55b161962284a30ff93e1dfa630d9ad4680cffa3b9d688d2aa8756b64a U265/Basic.lean
+efe663a76bcf89d27160e3666c28ff68127ad2cdcc8226d97d4aa9001c15400d U265/Conclusion.lean
+c74a57f42b3f455f30a62459fee3081c2560f0671256a3893a1ba9fb01b3536c U265/Expansion.lean
+e3d6bb39df1748b29b20c470b6a2ac7dbd7f9da7eac3462de29494d5ace18ea1 U265/Hall.lean
+7258a253fce633c49fa102829f62494a3bf5610b5291bfd439c935f88d9bbb96 U265/Incidence.lean
+7885c40c5abd22b7604013ef4c585f32ada341e39c2151f43733ca184b60896c U265/LocalSharp.lean
+59fc31b78d3795b47b9d653ed3bacc23e60f908c5f8afd70ef163ee8a7190c3b U265/Scalar.lean
+699e4bd999c8c9222680ac1d62f5d68a3634c94f63b7adb69a388f51b60b8545 U265/Sharp.lean
+a0b5da61dbcead93dd427f81409fca38edb826fef1a44905f032eadbf8ff2f4e U265/Sibling.lean
+47e019a5b3768deac76bc70d30b8e86f58b2b9f6be4c52a1b3fa9fa4f91caef0 U265/Sum.lean
+5984d8c015ed18b075166a179715ab17c819537a568f9c448de09c5996577e7d U265/Transfer.lean
+a7f04989a0e729e63ac662cf8029e06a41c7b47e131620cfee30b3f50e547858 U265/Weighted.lean
+33959798e0f9334f6ddd1b8f337512ffa45ce15face2852c8de667de99a1ec88 verify/Statement.lean
+Public source declarations: {'def': 10, 'theorem': 53}
+axioms.log  63/63 entries checked
+statement-probes.log  7/7 entries checked
+PASS  modules=13  declarations=113  theorem entries=102
+PASS  all reported dependencies are within propext, Classical.choice, Quot.sound
+Wed Dec 16 00:26:04 UTC 2026

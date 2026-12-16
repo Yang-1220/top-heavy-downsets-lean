@@ -1,0 +1,96 @@
+[
+  {
+    "name": "mathlib",
+    "filename": "mathlib.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/refs/tags/v4.24.0",
+    "sha256": "d8e03495284658eae5e112396e5a9c449f6a06d980e9da3ebaae092837d91690",
+    "bytes": 19338387,
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  {
+    "name": "plausible",
+    "filename": "plausible.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/plausible/tar.gz/dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "sha256": "54ab9e6fe721d4141ed46a903df14145bb7533f44483426fb9de4adc5d789e68",
+    "bytes": 26234,
+    "commit": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805"
+  },
+  {
+    "name": "LeanSearchClient",
+    "filename": "LeanSearchClient.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/LeanSearchClient/tar.gz/99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "sha256": "5b97f91773b2945fd4c43f8ca0c6b32754c5816667f8ec178c71147db020d301",
+    "bytes": 13542,
+    "commit": "99657ad92e23804e279f77ea6dbdeebaa1317b98"
+  },
+  {
+    "name": "importGraph",
+    "filename": "importGraph.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/import-graph/tar.gz/d768126816be17600904726ca7976b185786e6b9",
+    "sha256": "b216ff5172958eb6497b28c441669828defa3c79dec9cd09b7768773dfc97e3c",
+    "bytes": 101830,
+    "commit": "d768126816be17600904726ca7976b185786e6b9"
+  },
+  {
+    "name": "proofwidgets",
+    "filename": "proofwidgets.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/ProofWidgets4/tar.gz/556caed0eadb7901e068131d1be208dd907d07a2",
+    "sha256": "6fd87d355d3cfb0d0987e81fe3204d46e9be0447c29a9aa81205230116de4189",
+    "bytes": 319945,
+    "commit": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  {
+    "name": "aesop",
+    "filename": "aesop.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/aesop/tar.gz/725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "sha256": "97bebc7ed44a940534247ff10aac5dfb18cd90c7ef56bf9c7a4568e6958e51eb",
+    "bytes": 204113,
+    "commit": "725ac8cd67acd70a7beaf47c3725e23484c1ef50"
+  },
+  {
+    "name": "Qq",
+    "filename": "Qq.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/quote4/tar.gz/dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "sha256": "a089b7f4ec6faed6015fabdb3531b4a321d3b67c6b3535ed7144366109d52cae",
+    "bytes": 31445,
+    "commit": "dea6a3361fa36d5a13f87333dc506ada582e025c"
+  },
+  {
+    "name": "batteries",
+    "filename": "batteries.tar.gz",
+    "url": "https://codeload.github.com/leanprover-community/batteries/tar.gz/8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "sha256": "6ac1b77ec2ad35e5f3f28486082ca3406a4048cd42c18a1ea5508ce102e09b4e",
+    "bytes": 298941,
+    "commit": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee"
+  },
+  {
+    "name": "Cli",
+    "filename": "Cli.tar.gz",
+    "url": "https://codeload.github.com/leanprover/lean4-cli/tar.gz/91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "sha256": "465f91b6825022c9242fb3bf0b8f80394e6396109e442423534027610a6aaedd",
+    "bytes": 23760,
+    "commit": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  {
+    "name": "Lean",
+    "filename": "lean.tar.zst",
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst",
+    "sha256": "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec",
+    "bytes": 459625674,
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  {
+    "name": "ProofWidgetsJS",
+    "filename": "pwbuild.tar.gz",
+    "url": "https://github.com/leanprover-community/ProofWidgets4/releases/download/v0.0.74/ProofWidgets4.tar.gz",
+    "sha256": "c55e692bcf8de76c5be780666e07d0c0cd523100c86fc6eb7197c65808edff74",
+    "bytes": 10683009
+  },
+  {
+    "name": "leantar",
+    "filename": "leantar-0.1.15.tar.gz",
+    "url": "https://github.com/digama0/leangz/releases/download/v0.1.15/leantar-v0.1.15-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "87ea796fb4a6cc9a7b7548b392ba19e7da509324ecced9579692fe299d1516df",
+    "bytes": 1101164
+  }
+]

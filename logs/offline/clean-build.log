@@ -1,0 +1,37 @@
+Wed Dec 16 00:22:09 UTC 2026
+Mode: offline archives
+SHA-256 verified for 12 immutable inputs
+OK mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7 d8e03495284658eae5e112396e5a9c449f6a06d980e9da3ebaae092837d91690
+OK plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805 54ab9e6fe721d4141ed46a903df14145bb7533f44483426fb9de4adc5d789e68
+OK LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98 5b97f91773b2945fd4c43f8ca0c6b32754c5816667f8ec178c71147db020d301
+OK importGraph d768126816be17600904726ca7976b185786e6b9 b216ff5172958eb6497b28c441669828defa3c79dec9cd09b7768773dfc97e3c
+OK proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2 6fd87d355d3cfb0d0987e81fe3204d46e9be0447c29a9aa81205230116de4189
+OK aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50 97bebc7ed44a940534247ff10aac5dfb18cd90c7ef56bf9c7a4568e6958e51eb
+OK Qq dea6a3361fa36d5a13f87333dc506ada582e025c a089b7f4ec6faed6015fabdb3531b4a321d3b67c6b3535ed7144366109d52cae
+OK batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee 6ac1b77ec2ad35e5f3f28486082ca3406a4048cd42c18a1ea5508ce102e09b4e
+OK Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da 465f91b6825022c9242fb3bf0b8f80394e6396109e442423534027610a6aaedd
+OK Lean 797c613eb9b6d4ec95db23e3e00af9ac6657f24b b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec
+OK ProofWidgetsJS  c55e692bcf8de76c5be780666e07d0c0cd523100c86fc6eb7197c65808edff74
+OK leantar  87ea796fb4a6cc9a7b7548b392ba19e7da509324ecced9579692fe299d1516df
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+leantar 0.1.15
+SHA-256 verified for 997 immutable inputs
+Verified external dependencies unpacked. No project build products present.
+Wed Dec 16 00:22:27 UTC 2026
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+✔ [1013/1026] Built U265.Basic (3.9s)
+✔ [1014/1026] Built U265.Hall (1.5s)
+✔ [1015/1026] Built U265.Sum (2.2s)
+✔ [1016/1026] Built U265.Weighted (2.2s)
+✔ [1017/1026] Built U265.Sibling (3.0s)
+✔ [1018/1026] Built U265.Incidence (2.7s)
+✔ [1019/1026] Built U265.Scalar (2.3s)
+✔ [1020/1026] Built U265.Sharp (2.3s)
+✔ [1021/1026] Built U265.Transfer (2.2s)
+✔ [1022/1026] Built U265.Expansion (2.1s)
+✔ [1023/1026] Built U265.Conclusion (1.9s)
+✔ [1024/1026] Built U265.LocalSharp (1.5s)
+✔ [1025/1026] Built U265 (1.6s)
+Build completed successfully (1026 jobs).
+Wed Dec 16 00:22:52 UTC 2026
