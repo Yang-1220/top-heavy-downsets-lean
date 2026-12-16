@@ -1,5 +1,8 @@
 name: import
-on: workflow_dispatch
+on:
+  push:
+    branches: [import-temp]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -12,6 +15,7 @@ jobs:
       - name: Unpack release
         run: |
           set -eux
+          if [ ! -f Top-Heavy-Downsets-Release-Candidate.zip ]; then echo "archive already imported"; exit 0; fi
           unzip -l Top-Heavy-Downsets-Release-Candidate.zip
           mkdir -p /tmp/unpack
           unzip -o Top-Heavy-Downsets-Release-Candidate.zip -d /tmp/unpack
