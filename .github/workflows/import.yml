@@ -1,0 +1,36 @@
+name: import
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: import-temp
+      - name: Unpack release
+        run: |
+          set -eux
+          unzip -l Top-Heavy-Downsets-Release-Candidate.zip
+          mkdir -p /tmp/unpack
+          unzip -o Top-Heavy-Downsets-Release-Candidate.zip -d /tmp/unpack
+          find /tmp/unpack -type f | sort
+          SRC=/tmp/unpack/release
+          test -d "$SRC"
+          if [ -d "$SRC/.github/workflows" ]; then
+            echo "===WORKFLOW-FILES-BEGIN==="
+            for f in "$SRC"/.github/workflows/*; do echo "---FILE:$f"; cat "$f"; echo "---ENDOFFILE"; done
+            echo "===WORKFLOW-FILES-END==="
+          fi
+          cp -a "$SRC"/. .
+          rm -f Top-Heavy-Downsets-Release-Candidate.zip
+          find .github/workflows -type f ! -name import.yml -delete
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git status --short
+          git ls-files | sort
+          git ls-files | wc -l
+          git commit -m "Add paper and Lean formalization"
+          git push origin HEAD:import-temp
