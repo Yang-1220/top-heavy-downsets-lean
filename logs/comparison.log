@@ -1,0 +1,20 @@
+[fresh-cache]
+13 modules + 3 configuration files identical to the delivery
+Review programs and dependency locks match
+Saved logs match the recorded runs
+[source-build]
+13 modules + 3 configuration files identical to the delivery
+Review programs and dependency locks match
+Saved logs match the recorded runs
+[offline]
+13 modules + 3 configuration files identical to the delivery
+Review programs and dependency locks match
+Saved logs match the recorded runs
+axioms.log e1186ae1fdda40f757e67e9bd9fe6cc142b8700666a849693eefc2c51ea0b345 identical across three runs
+statements.log d4905e02f02570aa2837eb89c9b2d03b8dc5250cbd4b1ef5e542f6b942b42386 identical across three runs
+statement-probes.log 6208720e0ba9df371cfe57943badaabb77b4f6c706c5a322fc59e333c29ce61f identical across three runs
+kernel-replay.log dc8a1a299e6942a7df30d6de00e36a249dc217293bf86e44ebba8a3e0cd9308e identical across three runs
+External modules built from source 997 matching all locked cache roots and their dependencies
+of which Mathlib 750
+Project modules built from source 13
+PASS

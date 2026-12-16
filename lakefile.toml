@@ -1,0 +1,10 @@
+name = "U265"
+version = "1.0.0"
+defaultTargets = ["U265"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "U265"

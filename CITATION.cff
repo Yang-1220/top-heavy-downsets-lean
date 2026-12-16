@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A local Hall transfer and the sharp size of top-heavy downsets"
+type: software
+authors:
+  - family-names: "Chen"
+    given-names: "Yang"
+date-released: 2026-12-16
+abstract: "Proof of Conjecture 12 of Duffus, Howard and Leader on top-heavy downsets, with a level-wise expansion bound and Lean 4 formalization."
+keywords:
+  - top-heavy downsets
+  - Duffus Howard Leader conjecture
+  - antichain width
+  - Hall transfer
+  - extremal set theory
+  - Lean 4

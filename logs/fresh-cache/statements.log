@@ -1,0 +1,175 @@
+def U265.down.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Finset (Finset α) :=
+fun {α} [DecidableEq α] T => T.biUnion fun x => x.powerset
+def U265.level.{u_1} : {α : Type u_1} → Finset (Finset α) → ℕ → Finset (Finset α) :=
+fun {α} K i => {x ∈ K | x.card = i}
+def U265.nbr.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → ℕ → Finset (Finset α) → Finset (Finset α) :=
+fun {α} [DecidableEq α] K i E => {q ∈ U265.level K (i + 1) | ∃ x ∈ E, x ⊆ q}
+def U265.deg.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → ℕ → Finset α → ℕ :=
+fun {α} [DecidableEq α] K i x => (U265.nbr K i {x}).card
+def U265.Uniform.{u_1} : {α : Type u_1} → Finset (Finset α) → ℕ → Prop :=
+fun {α} T r => ∀ x ∈ T, x.card = r
+def U265.Closed.{u_1} : {α : Type u_1} → Finset (Finset α) → Prop :=
+fun {α} K => ∀ ⦃x y : Finset α⦄, y ∈ K → x ⊆ y → x ∈ K
+def U265.Heavy.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop :=
+fun {α} [DecidableEq α] T => ∀ A ⊆ U265.down T, IsAntichain (fun x1 x2 => x1 ⊆ x2) ↑A → A.card ≤ T.card
+def U265.Blocks.tag : {b : ℕ} → (n : ℕ) → Fin b → Fin n ↪ Fin b × Fin n :=
+fun {b} n j => { toFun := fun a => (j, a), inj' := ⋯ }
+def U265.Blocks.support : {b : ℕ} → (n : ℕ) → Fin b → Finset (Fin b × Fin n) :=
+fun {b} n j => Finset.map (U265.Blocks.tag n j) Finset.univ
+def U265.Blocks.family : (b n : ℕ) → ℕ → Finset (Finset (Fin b × Fin n)) :=
+fun b n k => Finset.univ.biUnion fun j => Finset.powersetCard k (U265.Blocks.support n j)
+U265.mem_down.{u_1} {α : Type u_1} [DecidableEq α] {T : Finset (Finset α)} {x : Finset α} :
+  x ∈ U265.down T ↔ ∃ y ∈ T, x ⊆ y
+U265.mem_level.{u_1} {α : Type u_1} {K : Finset (Finset α)} {x : Finset α} {i : ℕ} :
+  x ∈ U265.level K i ↔ x ∈ K ∧ x.card = i
+U265.mem_nbr.{u_1} {α : Type u_1} [DecidableEq α] {K E : Finset (Finset α)} {q : Finset α} {i : ℕ} :
+  q ∈ U265.nbr K i E ↔ q ∈ U265.level K (i + 1) ∧ ∃ x ∈ E, x ⊆ q
+U265.closed_down.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) : U265.Closed (U265.down T)
+U265.level_top.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hu : U265.Uniform T r) :
+  U265.level (U265.down T) r = T
+U265.clear_denominator (r t : ℕ) (hr : 0 < r) :
+  ↑((2 * r - 1).choose r) * ((1 + (2 ^ (2 * r - 2) - 1) / ↑((2 * r - 1).choose r)) * ↑t + 1) =
+    ↑((2 * r - 1).choose r + (2 ^ (2 * r - 2) - 1 + (2 * r - 1).choose r) * t)
+U265.conjecture12.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hr : 0 < r)
+  (hu : U265.Uniform T r) (hh : U265.Heavy T) :
+  ↑(U265.down T).card ≤ (1 + (2 ^ (2 * r - 2) - 1) / ↑((2 * r - 1).choose r)) * ↑T.card + 1
+U265.dhl_conjecture12 (n r t : ℕ) (hr : 0 < r) (T : Finset (Finset (Fin n))) (ht : T.card = t)
+  (hu : ∀ x ∈ T, x.card = r)
+  (hh : ∀ A ⊆ T.biUnion fun x => x.powerset, IsAntichain (fun x1 x2 => x1 ⊆ x2) ↑A → A.card ≤ t) :
+  ↑(T.biUnion fun x => x.powerset).card ≤ ((2 ^ (2 * r - 2) - 1) / ↑((2 * r - 1).choose r) + 1) * ↑t + 1
+U265.zero_rank.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (hu : U265.Uniform T 0) :
+  (U265.down T).card ≤ 1
+U265.sharp_real (r b : ℕ) (hr : 0 < r) (hb : 0 < b) :
+  ∃ T,
+    U265.Uniform T r ∧
+      U265.Heavy T ∧
+        T.card = b * (2 * r - 1).choose r ∧
+          ↑(U265.down T).card = (1 + (2 ^ (2 * r - 2) - 1) / ↑((2 * r - 1).choose r)) * ↑T.card + 1
+U265.optimal (r b : ℕ) (hr : 0 < r) (hb : 0 < b) (c : ℝ)
+  (hc : c < 1 + (2 ^ (2 * r - 2) - 1) / ↑((2 * r - 1).choose r)) :
+  ∃ T, U265.Uniform T r ∧ U265.Heavy T ∧ T.card = b * (2 * r - 1).choose r ∧ c * ↑T.card + 1 < ↑(U265.down T).card
+U265.descent_step.{u_1} {α : Type u_1} [DecidableEq α] (K : Finset (Finset α)) (k A : ℕ) (hA : 0 < A)
+  (hK : U265.Closed K) (hpos : ∀ x ∈ U265.level K k, 0 < U265.deg K k x)
+  (hex : ∀ S ⊆ U265.level K (k + 1), A * S.card ≤ (k + 2) * (U265.nbr K (k + 1) S).card) (E : Finset (Finset α))
+  (hE : E ⊆ U265.level K k) : (A + 1) * E.card ≤ (k + 1) * (U265.nbr K k E).card
+U265.expansion.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hu : U265.Uniform T r)
+  (hh : U265.Heavy T) (i : ℕ) (hi : i < r) (E : Finset (Finset α)) :
+  E ⊆ U265.level (U265.down T) i → (2 * r - 1 - i) * E.card ≤ (i + 1) * (U265.nbr (U265.down T) i E).card
+U265.neighborhood_bound.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hu : U265.Uniform T r)
+  (hh : U265.Heavy T) (i : ℕ) (hi : i < r) (E : Finset (Finset α)) (hE : E ⊆ U265.level (U265.down T) i) :
+  ↑(2 * r - 1 - i) / (↑i + 1) * ↑E.card ≤ ↑(U265.nbr (U265.down T) i E).card
+U265.level_growth.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hu : U265.Uniform T r)
+  (hh : U265.Heavy T) (i : ℕ) (hi : i < r) :
+  (2 * r - 1 - i) * (U265.level (U265.down T) i).card ≤ (i + 1) * (U265.level (U265.down T) (i + 1)).card
+U265.normalized.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hr : 0 < r)
+  (hu : U265.Uniform T r) (hh : U265.Heavy T) (i : ℕ) (hi : i ≤ r) :
+  (2 * r - 1).choose r * (U265.level (U265.down T) i).card ≤ (2 * r - 1).choose i * T.card
+U265.conjecture12_nat.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hr : 0 < r)
+  (hu : U265.Uniform T r) (hh : U265.Heavy T) :
+  (2 * r - 1).choose r * (U265.down T).card ≤
+    (2 * r - 1).choose r + (2 ^ (2 * r - 2) - 1 + (2 * r - 1).choose r) * T.card
+U265.hall_base.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (k : ℕ) (hu : U265.Uniform T (k + 1))
+  (hh : U265.Heavy T) (S : Finset (Finset α)) (hS : S ⊆ U265.level (U265.down T) k) :
+  S.card ≤ (U265.nbr (U265.down T) k S).card
+U265.deg_pos.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) {k r : ℕ} (hu : U265.Uniform T r) (hk : k < r)
+  (x : Finset α) (hx : x ∈ U265.level (U265.down T) k) : 0 < U265.deg (U265.down T) k x
+U265.incidence.{u_1} {α : Type u_1} [DecidableEq α] (E Q : Finset (Finset α)) (f : Finset α → ℝ) :
+  ∑ q ∈ Q, ∑ x ∈ E with x ⊆ q, f x = ∑ x ∈ E, ↑{q ∈ Q | x ⊆ q}.card * f x
+U265.filter_singleton.{u_1} {α : Type u_1} [DecidableEq α] (K : Finset (Finset α)) (i : ℕ) (x : Finset α) :
+  {q ∈ U265.level K (i + 1) | x ⊆ q} = U265.nbr K i {x}
+U265.filter_restrict.{u_1} {α : Type u_1} [DecidableEq α] (K E : Finset (Finset α)) (i : ℕ) {x : Finset α}
+  (hx : x ∈ E) : {q ∈ U265.nbr K i E | x ⊆ q} = U265.nbr K i {x}
+U265.charge_sum.{u_1} {α : Type u_1} [DecidableEq α] (K E : Finset (Finset α)) (k : ℕ) (D : ℝ)
+  (hpos : ∀ x ∈ E, 0 < U265.deg K k x) : ∑ q ∈ U265.nbr K k E, ∑ x ∈ E with x ⊆ q, D / ↑(U265.deg K k x) = D * ↑E.card
+U265.upper_sum.{u_1} {α : Type u_1} [DecidableEq α] (K Q : Finset (Finset α)) (k : ℕ) (w : Finset α → ℝ) :
+  ∑ R ∈ U265.level K (k + 2), ∑ q ∈ Q with q ⊆ R, w q = ∑ q ∈ Q, ↑(U265.deg K (k + 1) q) * w q
+U265.full_neighborhood.{u_1} {α : Type u_1} [DecidableEq α] (K : Finset (Finset α)) (hK : U265.Closed K) (i : ℕ) :
+  U265.nbr K i (U265.level K i) = U265.level K (i + 1)
+U265.Blocks.single_size (n i : ℕ) : (U265.Blocks.family 1 n i).card = n.choose i
+U265.neighborhood_sharp (r : ℕ) (hr : 0 < r) :
+  ∃ T,
+    U265.Uniform T r ∧
+      U265.Heavy T ∧
+        ∀ i < r,
+          ∃ E ⊆ U265.level (U265.down T) i,
+            E.Nonempty ∧ ↑(2 * r - 1 - i) / (↑i + 1) * ↑E.card = ↑(U265.nbr (U265.down T) i E).card
+U265.square_identity {a l m D : ℝ} (hm : 0 < m) (hD : 0 < D) (hd : D = 1 + (l + 1) * a) :
+  (m - 1 - a) * (D / m - (1 + a) / D) - a * l * (1 - (1 + a) / D) = -((1 + a) * (m - D) ^ 2) / (m * D)
+U265.scalar_bound {a l m D s : ℝ} (ha : 0 < a) (hl : 0 < l) (hm : 0 < m) (hd : D = 1 + (l + 1) * a) (hs : s + 1 ≤ m) :
+  (s - a) * max 0 (D / m - (1 + a) / D) ≤ a * l * (1 - (1 + a) / D)
+U265.edge_bound {a l c u n s w v : ℝ} (ha : 0 < a) (hc : 0 ≤ c) (hn : n ≤ l) (hsib : u - n * c + w ≤ v)
+  (hsc : (s - a) * w ≤ a * l * (1 - c)) : a * (u - l) + s * w ≤ a * v
+U265.Blocks.card_support {b n : ℕ} (j : Fin b) : (U265.Blocks.support n j).card = n
+U265.Blocks.mem_family {b n k : ℕ} {x : Finset (Fin b × Fin n)} :
+  x ∈ U265.Blocks.family b n k ↔ ∃ j, x ⊆ U265.Blocks.support n j ∧ x.card = k
+U265.Blocks.uniform (b n k : ℕ) : U265.Uniform (U265.Blocks.family b n k) k
+U265.Blocks.card_family {b n k : ℕ} (hk : 0 < k) : (U265.Blocks.family b n k).card = b * n.choose k
+U265.Blocks.family_zero {b n : ℕ} (hb : 0 < b) : U265.Blocks.family b n 0 = {∅}
+U265.Blocks.mem_down_family {b n k : ℕ} (hkn : k ≤ n) {x : Finset (Fin b × Fin n)} :
+  x ∈ U265.down (U265.Blocks.family b n k) ↔ ∃ j, x ⊆ U265.Blocks.support n j ∧ x.card ≤ k
+U265.Blocks.level_down_family {b n k i : ℕ} (hkn : k ≤ n) (hi : i ≤ k) :
+  U265.level (U265.down (U265.Blocks.family b n k)) i = U265.Blocks.family b n i
+U265.Blocks.heavy (r b : ℕ) (hr : 0 < r) : U265.Heavy (U265.Blocks.family b (2 * r - 1) r)
+U265.Blocks.card_down (r b : ℕ) (hr : 0 < r) (hb : 0 < b) :
+  (U265.down (U265.Blocks.family b (2 * r - 1) r)).card = 1 + b * (2 ^ (2 * r - 2) - 1 + (2 * r - 1).choose r)
+U265.Blocks.attains (r b : ℕ) (hr : 0 < r) (hb : 0 < b) :
+  have T := U265.Blocks.family b (2 * r - 1) r;
+  (2 * r - 1).choose r * (U265.down T).card =
+    (2 * r - 1).choose r + (2 ^ (2 * r - 2) - 1 + (2 * r - 1).choose r) * T.card
+U265.sharp (r b : ℕ) (hr : 0 < r) (hb : 0 < b) :
+  ∃ T,
+    U265.Uniform T r ∧
+      U265.Heavy T ∧
+        T.card = b * (2 * r - 1).choose r ∧ (U265.down T).card = 1 + b * (2 ^ (2 * r - 2) - 1 + (2 * r - 1).choose r)
+U265.deg_sibling.{u_1} {α : Type u_1} [DecidableEq α] {K : Finset (Finset α)} {X q : Finset α} {k : ℕ}
+  (hK : U265.Closed K) (hx : X ∈ U265.level K k) (hq : q ∈ U265.level K (k + 1)) (hxq : X ⊆ q) :
+  U265.deg K (k + 1) q + 1 ≤ U265.deg K k X
+U265.below_card.{u_1} {α : Type u_1} [DecidableEq α] {K E : Finset (Finset α)} {q : Finset α} {k : ℕ}
+  (hE : E ⊆ U265.level K k) (hq : q ∈ U265.level K (k + 1)) : {x ∈ E | x ⊆ q}.card ≤ k + 1
+U265.sibling_sum.{u_1} {α : Type u_1} [DecidableEq α] {K E : Finset (Finset α)} {q R : Finset α} {k : ℕ}
+  (hK : U265.Closed K) (hE : E ⊆ U265.level K k) (hq : q ∈ U265.nbr K k E) (hR : R ∈ U265.level K (k + 2)) (hqr : q ⊆ R)
+  (w f : Finset α → ℝ) (hw : ∀ z ∈ U265.nbr K k E, 0 ≤ w z) (hf : ∀ x ∈ E, ∀ z ∈ U265.nbr K k E, x ⊆ z → f x ≤ w z) :
+  ∑ x ∈ E with x ⊆ q, f x + w q ≤ ∑ z ∈ U265.nbr K k E with z ⊆ R, w z
+U265.binom_sum (r : ℕ) (hr : 0 < r) :
+  ∑ i ∈ Finset.Icc 1 r, (2 * r - 1).choose i = 2 ^ (2 * r - 2) - 1 + (2 * r - 1).choose r
+U265.normalized_level_bound.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hr : 0 < r)
+  (hu : U265.Uniform T r)
+  (h : ∀ i < r, (2 * r - 1 - i) * (U265.level (U265.down T) i).card ≤ (i + 1) * (U265.level (U265.down T) (i + 1)).card)
+  (i : ℕ) (hi : i ≤ r) : (2 * r - 1).choose r * (U265.level (U265.down T) i).card ≤ (2 * r - 1).choose i * T.card
+U265.card_down_eq_sum_levels.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ)
+  (hu : U265.Uniform T r) :
+  (U265.down T).card = (U265.level (U265.down T) 0).card + ∑ i ∈ Finset.Icc 1 r, (U265.level (U265.down T) i).card
+U265.sum_bound.{u_1} {α : Type u_1} [DecidableEq α] (T : Finset (Finset α)) (r : ℕ) (hr : 0 < r) (hu : U265.Uniform T r)
+  (h :
+    ∀ i < r, (2 * r - 1 - i) * (U265.level (U265.down T) i).card ≤ (i + 1) * (U265.level (U265.down T) (i + 1)).card) :
+  (2 * r - 1).choose r * (U265.down T).card ≤
+    (2 * r - 1).choose r + (2 ^ (2 * r - 2) - 1 + (2 * r - 1).choose r) * T.card
+U265.transfer_weights.{u_1} {α : Type u_1} [DecidableEq α] {K E : Finset (Finset α)} {k : ℕ} {a D : ℝ}
+  (hK : U265.Closed K) (hE : E ⊆ U265.level K k) (hpos : ∀ x ∈ E, 0 < U265.deg K k x) (ha : 0 < a)
+  (hd : D = 1 + (↑k + 2) * a) :
+  ∃ w,
+    (∀ q ∈ U265.nbr K k E, 0 ≤ w q) ∧
+      ∀ q ∈ U265.nbr K k E,
+        ∀ R ∈ U265.level K (k + 2),
+          q ⊆ R →
+            a * (∑ x ∈ E with x ⊆ q, D / ↑(U265.deg K k x) - (↑k + 1)) + ↑(U265.deg K (k + 1) q) * w q ≤
+              a * ∑ z ∈ U265.nbr K k E with z ⊆ R, w z
+U265.transfer_cancel.{u_1} {α : Type u_1} [DecidableEq α] {K Q : Finset (Finset α)} {k : ℕ} {a : ℝ} (ha : 0 < a)
+  (hQ : Q ⊆ U265.level K (k + 1)) (hex : ∀ S ⊆ U265.level K (k + 1), a * ↑S.card ≤ ↑(U265.nbr K (k + 1) S).card)
+  (g w : Finset α → ℝ) (hw : ∀ q ∈ Q, 0 ≤ w q)
+  (hedge :
+    ∀ q ∈ Q,
+      ∀ R ∈ U265.level K (k + 2), q ⊆ R → a * g q + ↑(U265.deg K (k + 1) q) * w q ≤ a * ∑ z ∈ Q with z ⊆ R, w z) :
+  ∑ q ∈ Q, g q ≤ 0
+U265.hall_transfer_local.{u_1} {α : Type u_1} [DecidableEq α] (K : Finset (Finset α)) (k : ℕ) (a : ℝ) (ha : 0 < a)
+  (hK : U265.Closed K) (hex : ∀ S ⊆ U265.level K (k + 1), a * ↑S.card ≤ ↑(U265.nbr K (k + 1) S).card)
+  (E : Finset (Finset α)) (hE : E ⊆ U265.level K k) (hpos : ∀ x ∈ E, 0 < U265.deg K k x) :
+  (1 + (↑k + 2) * a) * ↑E.card ≤ (↑k + 1) * ↑(U265.nbr K k E).card
+U265.hall_transfer.{u_1} {α : Type u_1} [DecidableEq α] (K : Finset (Finset α)) (k : ℕ) (a : ℝ) (ha : 0 < a)
+  (hK : U265.Closed K) (hpos : ∀ x ∈ U265.level K k, 0 < U265.deg K k x)
+  (hex : ∀ S ⊆ U265.level K (k + 1), a * ↑S.card ≤ ↑(U265.nbr K (k + 1) S).card) (E : Finset (Finset α))
+  (hE : E ⊆ U265.level K k) : (1 + (↑k + 2) * a) * ↑E.card ≤ (↑k + 1) * ↑(U265.nbr K k E).card
+U265.weighted.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (Q : Finset ι) (B : Finset κ) (rel : ι → κ → Prop)
+  [DecidableRel rel] (a : ℝ) (ha : 0 < a) (H : ι → ℝ) (L : κ → ℝ)
+  (hex : ∀ S ⊆ Q, a * ↑S.card ≤ ↑{b ∈ B | ∃ q ∈ S, rel q b}.card) (hL : ∀ b ∈ B, 0 ≤ L b)
+  (hbound : ∀ q ∈ Q, ∀ b ∈ B, rel q b → H q ≤ L b) : a * ∑ q ∈ Q, H q ≤ ∑ b ∈ B, L b
