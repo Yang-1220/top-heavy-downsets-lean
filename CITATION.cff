@@ -7,6 +7,11 @@ authors:
     given-names: "Yang"
 date-released: 2026-12-16
 abstract: "Proof of Conjecture 12 of Duffus, Howard and Leader on top-heavy downsets, with a level-wise expansion bound and Lean 4 formalization."
+url: "https://www.alphaxiv.org/abs/2612.hall-transfer-top-heavy-downsets"
+identifiers:
+  - type: other
+    value: "2612.hall-transfer-top-heavy-downsets"
+    description: "alphaXiv identifier"
 keywords:
   - top-heavy downsets
   - Duffus Howard Leader conjecture

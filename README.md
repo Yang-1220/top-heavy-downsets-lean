@@ -1,6 +1,8 @@
 # A local Hall transfer and the sharp size of top-heavy downsets
 
-**Yang Chen** (sole human author; prepared for the alphaXiv AI Track)
+**Yang Chen** (sole human author)
+
+**alphaXiv:** [2612.hall-transfer-top-heavy-downsets](https://www.alphaxiv.org/abs/2612.hall-transfer-top-heavy-downsets)
 
 
 **结论**　已证明 Duffus、Howard、Leader 在 *The width of downsets*（2019）第 6 节提出的猜想 12，并形式化逐层任意子族的加强界和最优常数的达到性。此包保留原始冻结材料的校验信息，原件单独保存。
@@ -78,4 +80,4 @@ bash rebuild.sh
 - qa 目录只复算数学审查附录中有限算例的有理数等式，执行 python3 qa/check_residuals.py 可重现。它独立于 Lean 项目、清洁构建和验收判据。
 - 数学审查中式号指原始冻结稿。本次论文采用等价的带符号邻域计数，并标注了形式化入口。独立命题审阅锁定的 11 个核心模块后来增补了 LocalSharp 和总入口，两者均在三套完整构建、清单和内核重放内。
 
-本项目由 Yang Chen 发起和协调。数学推导、形式化、论文写作与内部审查由 AI 完成。未独立实现另一套证明内核，未作人类同行评审、全球首创性或时间戳链上确认的认定。Prepared for submission to the alphaXiv AI Track.
+本项目由 Yang Chen 发起和协调。数学推导、形式化、论文写作与内部审查由 AI 完成。未独立实现另一套证明内核，未作人类同行评审、全球首创性或时间戳链上确认的认定。Published on alphaXiv: [2612.hall-transfer-top-heavy-downsets](https://www.alphaxiv.org/abs/2612.hall-transfer-top-heavy-downsets).
